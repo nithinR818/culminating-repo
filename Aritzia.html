@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aritzia - Fashion & Style</title>
+
+  <!-- # css -->
+  <style>
+
+    /*style of whole page */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* # style of the body */
+    body {
+      background-color: #f7f5f2;
+      color: #3b3b3b;
+      line-height: 1.6;
+    }
+
+    /* # style of the header section */
+    .header {
+      background-color: #e9e3dc;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .header h1 {
+      font-size: 40px;
+      letter-spacing: 5px;
+      color: #4a4a4a;
+    }
+
+    .header p {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #6f6f6f;
+    }
+
+    /* # style of the hero / homepage title section */
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .hero h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #6f6f6f;
+    }
+
+    /* # style of the cards/boxes for each section */
+    .card {
+      background-color: #ffffff;
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h2 {
+      margin-bottom: 10px;
+      font-size: 22px;
+      color: #4a4a4a;
+    }
+
+    .card ul {
+      margin-left: 20px;
+    }
+
+    /* # style of the shop/merch section */
+    .shop {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .shop h2 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    /* # style of the View Cart button */
+    .cart-btn {
+      background-color: #4a4a4a;
+      color: #ffffff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    
+    /* # style of the cart box that appears when clicked */
+    .cart-box {
+      background-color: #ffffff;
+      max-width: 400px;
+      margin: 0 auto 30px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      text-align: left;
+    }
+
+    /* # hide the cart box by default so it's not visible until needed */
+    .hidden {
+      display: none;
+    }
+
+    /* # style of the list of cart items */
+    #cartItems {
+      margin: 10px 0;
+      list-style: none;
+    }
+
+    #cartItems li {
+      padding: 5px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* # style the total price text */
+    #cartTotal {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* # style of the Clear Cart button */
+    .clear-cart-btn {
+      background-color: #e0a8a0;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+      margin-right: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+
+
+    /* # style of Stock Price button */
+    .stock-btn {
+      background-color: #b8cdb8;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    
+
+    /* # style of merch cards */
+    .product-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .product-card {
+      background-color: #ffffff;
+      width: 220px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease;
+    }
+
+    
+
+    .product-card h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .price {
+      color: #b08968;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    /* # style of add to cart buttons */
+    .add-cart-btn {
+      background-color: #d9c8b4;
+      color: #4a4a4a;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+
+    /* # footer section style */
+    .footer {
+      text-align: center;
+      padding: 25px;
+      background-color: #e9e3dc;
+      color: #6f6f6f;
+      margin-top: 30px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- # header section -->
+  <header class="header">
+    <h1>ARITZIA</h1>
+    <p>Everyday Luxury Fashion</p>
+  </header>
+
+  <!-- #  homepage title / intro section -->
+  <section class="hero">
+    <h2>Welcome to Aritzia</h2>
+    <p>Discover effortless style, modern essentials, and timeless fashion pieces made for everyday life.</p>
+  </section>
+
+  
+  <section class="card">
+    <h2>What is Aritzia?</h2>
+    <p>Aritzia is an innovative women’s fashion brand and boutique offering "everyday luxury" clothing at attainable prices. Founded in Vancouver, Canada in 1984, it is highly popular for its curated, upscale retail environments and high-quality staples ranging from business attire and premium denim to loungewear.</p>
+  </section>
+
+  <!-- # Aritzia's style and brand image -->
+  <section class="card">
+    <h2>Aritzia's Style & Brand Image</h2>
+    <p>Aritzia is famous for clean lines, neutral colors, cozy fabrics, and a minimalist yet stylish look. Their pieces, like the iconic "Super Puff" jacket, blend comfort with a chic, put-together vibe that fits any season.</p>
+  </section>
+
+  
+  <section class="card">
+    <h2>Why People Like Aritzia</h2>
+    <p>People love Aritzia for several reasons: High-quality and comfortable clothing, Stylish, neutral, and versatile pieces, Clean and aesthetic store designs, Trendy items that still feel timeless </p>
+  </section>
+
+  <!-- # merch/shop section -->
+  <section class="shop">
+    <h2>Shop Aritzia Merch</h2>
+
+    <!-- # View Cart button -->
+    <button id="viewCartBtn" class="cart-btn">View Cart (0)</button>
+
+    <!-- # hidden cart box shows when the button is clicked -->
+    <div id="cartBox" class="cart-box hidden">
+      <h3>Your Cart</h3>
+      <ul id="cartItems"></ul>
+      <p id="cartTotal">Total: $0</p>
+
+      <!-- # button to clears all items from the cart -->
+      <button id="clearCartBtn" class="clear-cart-btn">Clear Cart</button>
+    </div>
+      <!-- # Yahoo Finance to see Aritzia's stock price -->
+      <a href="https://finance.yahoo.com/quote/ATZ.TO" target="_blank" class="stock-btn">View Stock Price</a>
+   
+
+    <!-- # product cards -->
+    <div class="product-list">
+
+      <!-- #  Hoodie product card -->
+      <div class="product-card">
+        <h3>Aritzia Hoodie</h3>
+        <p class="price">$78</p>
+        <p>A soft, cozy hoodie perfect for casual everyday wear.</p>
+        <button class="add-cart-btn" data-name="Aritzia Hoodie" data-price="78">Add to Cart</button>
+      </div>
+
+      <!-- #  Tote Bag product card -->
+      <div class="product-card">
+        <h3>Aritzia Tote Bag</h3>
+        <p class="price">$45</p>
+        <p>A simple, stylish tote bag great for shopping or daily use.</p>
+        <button class="add-cart-btn" data-name="Aritzia Tote Bag" data-price="45">Add to Cart</button>
+      </div>
+
+      <!-- #  Sweatpants product card -->
+      <div class="product-card">
+        <h3>Aritzia Sweatpants</h3>
+        <p class="price">$68</p>
+        <p>Comfy, relaxed-fit sweatpants made for lounging or errands.</p>
+        <button class="add-cart-btn" data-name="Aritzia Sweatpants" data-price="68">Add to Cart</button>
+      </div>
+
+      <!-- #  T-Shirt product card -->
+      <div class="product-card">
+        <h3>Aritzia T-Shirt</h3>
+        <p class="price">$38</p>
+        <p>A classic, soft cotton t-shirt that goes with everything.</p>
+        <button class="add-cart-btn" data-name="Aritzia T-Shirt" data-price="38">Add to Cart</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- # footer section -->
+  <footer class="footer">
+    <p>&copy; Aritzia info Page for non aritzia people</p>
+  </footer>
+
+  <!-- # JavaScript  -->
+  <script>
+
+    // store all the items added to the cart
+    let cart = [];
+
+    
+    let addCartButtons = document.querySelectorAll(".add-cart-btn");
+
+  
+    let viewCartBtn = document.getElementById("viewCartBtn");
+    let cartBox = document.getElementById("cartBox");
+    let cartItemsList = document.getElementById("cartItems");
+    let cartTotalText = document.getElementById("cartTotal");
+
+    
+    let clearCartBtn = document.getElementById("clearCartBtn");
+
+    // # click event to every "Add to Cart" button
+    addCartButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        let productName = button.getAttribute("data-name");
+        let productPrice = Number(button.getAttribute("data-price"));
+
+        
+        cart.push({ name: productName, price: productPrice });
+
+       
+        viewCartBtn.textContent = "View Cart (" + cart.length + ")";
+
+       
+        updateCartDisplay();
+      });
+    });
+
+    
+    viewCartBtn.addEventListener("click", function () {
+      cartBox.classList.toggle("hidden");
+      updateCartDisplay();
+    });
+
+    // # clears all items from the cart when the Clear Cart button is clicked
+    clearCartBtn.addEventListener("click", function () {
+      
+      cart = [];
+
+      
+      viewCartBtn.textContent = "View Cart (0)";
+
+      
+      updateCartDisplay();
+    });
+
+    
+    function updateCartDisplay() {
+   
+      cartItemsList.innerHTML = "";
+
+      
+      let total = 0;
+
+      // # Go through each item in the cart and adds it to the list
+      cart.forEach(function (item) {
+        let listItem = document.createElement("li");
+        listItem.textContent = item.name + " - $" + item.price;
+        cartItemsList.appendChild(listItem);
+
+        
+        total = total + item.price;
+      });
+
+      
+      cartTotalText.textContent = "Total: $" + total;
+    }
+
+  </script>
+
+</body>
+</html>
